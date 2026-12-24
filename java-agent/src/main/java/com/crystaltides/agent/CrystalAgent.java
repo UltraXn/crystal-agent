@@ -27,7 +27,7 @@ public class CrystalAgent {
         // 2. Send Initial Handshake
         String javaVer = System.getProperty("java.version", "Unknown");
         String osName = System.getProperty("os.name", "Unknown");
-        String ipcToken = System.getProperty("crystaltides.ipc.token", "");
+        String ipcToken = System.getenv().getOrDefault("CRYSTALTIDES_IPC_TOKEN", "");
         String mcVersion = System.getProperty("crystaltides.minecraft.version", "unknown");
         com.crystaltides.agent.ipc.IpcClient.sendHandshake(
             ipcToken,
